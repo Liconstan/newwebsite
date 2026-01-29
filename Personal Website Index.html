@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constance Li</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #e2e8f0;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: #4a5568;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        p {
+            color: #2d3748;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            border-bottom: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #764ba2;
+            border-bottom-color: #764ba2;
+        }
+
+        .cat {
+            position: fixed;
+            width: 80px;
+            height: 60px;
+            z-index: 1000;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .cat.running .leg {
+            animation: leg-walk 0.3s infinite;
+        }
+
+        .cat.running .leg.back {
+            animation: leg-walk 0.3s infinite 0.15s;
+        }
+
+        @keyframes leg-walk {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(30deg); }
+        }
+
+        .cat svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 0.6s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .header, .content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Constance Li</h1>
+            <p class="subtitle">builder • thinker • connector</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>// about</h2>
+                <p>
+                    Hey there! I'm Constance, exploring the intersection of technology,
+                    community, and impact. Currently working on meaningful projects and
+                    thinking about how we build better futures.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>// work</h2>
+                <p>
+                    I work at <strong>Sentient Futures</strong>, where we're building tools
+                    and infrastructure for a more thoughtful approach to emerging technologies
+                    and their impact on society.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>// writing</h2>
+                <p>
+                    I've written about <a href="https://forum.effectivealtruism.org/" target="_blank">superconnecting</a>
+                    on the EA Forum—exploring how strategic relationship-building can amplify
+                    impact and create unexpected opportunities for doing good.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>// fun fact</h2>
+                <p>
+                    Two digital cats are currently wandering around this page. Try moving
+                    your cursor around and watch them chase it! 🐱
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cat" id="cat1">
+        <svg viewBox="0 0 100 75" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grey Cat -->
+            <g class="cat-body">
+                <!-- Back leg -->
+                <g class="leg back" style="transform-origin: 65px 55px;">
+                    <ellipse cx="65" cy="60" rx="6" ry="15" fill="#8B8B8B"/>
+                    <ellipse cx="65" cy="72" rx="7" ry="4" fill="#7A7A7A"/>
+                </g>
+
+                <!-- Front leg -->
+                <g class="leg" style="transform-origin: 45px 55px;">
+                    <ellipse cx="45" cy="60" rx="6" ry="15" fill="#8B8B8B"/>
+                    <ellipse cx="45" cy="72" rx="7" ry="4" fill="#7A7A7A"/>
+                </g>
+
+                <!-- Tail -->
+                <path d="M 75 45 Q 85 35, 90 30 Q 92 28, 90 26 Q 88 28, 86 29 Q 81 34, 73 43" fill="#8B8B8B"/>
+
+                <!-- Body -->
+                <ellipse cx="55" cy="45" rx="25" ry="18" fill="#9E9E9E"/>
+
+                <!-- Head -->
+                <circle cx="35" cy="38" r="16" fill="#A8A8A8"/>
+
+                <!-- Ears -->
+                <path d="M 25 28 L 20 18 L 30 25 Z" fill="#8B8B8B"/>
+                <path d="M 40 28 L 45 18 L 35 25 Z" fill="#8B8B8B"/>
+
+                <!-- Inner ears -->
+                <path d="M 25 26 L 23 20 L 28 24 Z" fill="#FFB6C1"/>
+                <path d="M 40 26 L 42 20 L 37 24 Z" fill="#FFB6C1"/>
+
+                <!-- Eyes -->
+                <circle cx="30" cy="36" r="3" fill="#2D3748"/>
+                <circle cx="42" cy="36" r="3" fill="#2D3748"/>
+                <circle cx="31" cy="35" r="1.5" fill="white"/>
+                <circle cx="43" cy="35" r="1.5" fill="white"/>
+
+                <!-- Nose -->
+                <circle cx="36" cy="42" r="2" fill="#FFB6C1"/>
+
+                <!-- Whiskers -->
+                <line x1="20" y1="40" x2="10" y2="39" stroke="#2D3748" stroke-width="1"/>
+                <line x1="20" y1="42" x2="10" y2="44" stroke="#2D3748" stroke-width="1"/>
+                <line x1="52" y1="40" x2="62" y2="39" stroke="#2D3748" stroke-width="1"/>
+                <line x1="52" y1="42" x2="62" y2="44" stroke="#2D3748" stroke-width="1"/>
+            </g>
+        </svg>
+    </div>
+    <div class="cat" id="cat2">
+        <svg viewBox="0 0 100 75" xmlns="http://www.w3.org/2000/svg">
+            <!-- Black Cat -->
+            <g class="cat-body">
+                <!-- Back leg -->
+                <g class="leg back" style="transform-origin: 65px 55px;">
+                    <ellipse cx="65" cy="60" rx="6" ry="15" fill="#1A1A1A"/>
+                    <ellipse cx="65" cy="72" rx="7" ry="4" fill="#0D0D0D"/>
+                </g>
+
+                <!-- Front leg -->
+                <g class="leg" style="transform-origin: 45px 55px;">
+                    <ellipse cx="45" cy="60" rx="6" ry="15" fill="#1A1A1A"/>
+                    <ellipse cx="45" cy="72" rx="7" ry="4" fill="#0D0D0D"/>
+                </g>
+
+                <!-- Tail -->
+                <path d="M 75 45 Q 85 35, 90 30 Q 92 28, 90 26 Q 88 28, 86 29 Q 81 34, 73 43" fill="#1A1A1A"/>
+
+                <!-- Body -->
+                <ellipse cx="55" cy="45" rx="25" ry="18" fill="#2D2D2D"/>
+
+                <!-- Head -->
+                <circle cx="35" cy="38" r="16" fill="#2D2D2D"/>
+
+                <!-- Ears -->
+                <path d="M 25 28 L 20 18 L 30 25 Z" fill="#1A1A1A"/>
+                <path d="M 40 28 L 45 18 L 35 25 Z" fill="#1A1A1A"/>
+
+                <!-- Inner ears -->
+                <path d="M 25 26 L 23 20 L 28 24 Z" fill="#FFB6C1"/>
+                <path d="M 40 26 L 42 20 L 37 24 Z" fill="#FFB6C1"/>
+
+                <!-- Eyes -->
+                <circle cx="30" cy="36" r="3" fill="#FFD700"/>
+                <circle cx="42" cy="36" r="3" fill="#FFD700"/>
+                <ellipse cx="30" cy="36" rx="0.8" ry="2" fill="#000"/>
+                <ellipse cx="42" cy="36" rx="0.8" ry="2" fill="#000"/>
+
+                <!-- Nose -->
+                <circle cx="36" cy="42" r="2" fill="#FFB6C1"/>
+
+                <!-- Whiskers -->
+                <line x1="20" y1="40" x2="10" y2="39" stroke="white" stroke-width="1" opacity="0.8"/>
+                <line x1="20" y1="42" x2="10" y2="44" stroke="white" stroke-width="1" opacity="0.8"/>
+                <line x1="52" y1="40" x2="62" y2="39" stroke="white" stroke-width="1" opacity="0.8"/>
+                <line x1="52" y1="42" x2="62" y2="44" stroke="white" stroke-width="1" opacity="0.8"/>
+            </g>
+        </svg>
+    </div>
+
+    <script>
+        class Cat {
+            constructor(element, speed) {
+                this.element = element;
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
+                this.speed = speed;
+                this.targetX = this.x;
+                this.targetY = this.y;
+                this.wanderTime = 0;
+                this.isChasing = false;
+
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+            }
+
+            update(mouseX, mouseY) {
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                // Chase cursor if it's within range
+                if (distance < 300 && distance > 20) {
+                    this.targetX = mouseX;
+                    this.targetY = mouseY;
+                    this.isChasing = true;
+                    this.element.classList.add('running');
+                } else {
+                    // Wander randomly
+                    this.wanderTime--;
+                    if (this.wanderTime <= 0) {
+                        this.targetX = Math.random() * window.innerWidth;
+                        this.targetY = Math.random() * window.innerHeight;
+                        this.wanderTime = Math.random() * 100 + 50;
+                        this.isChasing = false;
+                        this.element.classList.remove('running');
+                    }
+                }
+
+                // Move towards target
+                const tdx = this.targetX - this.x;
+                const tdy = this.targetY - this.y;
+                const targetDistance = Math.sqrt(tdx * tdx + tdy * tdy);
+
+                if (targetDistance > 5) {
+                    this.x += (tdx / targetDistance) * this.speed;
+                    this.y += (tdy / targetDistance) * this.speed;
+
+                    // Flip cat based on direction
+                    if (tdx < 0) {
+                        this.element.style.transform = 'scaleX(-1)';
+                    } else {
+                        this.element.style.transform = 'scaleX(1)';
+                    }
+                }
+
+                // Keep within bounds
+                this.x = Math.max(0, Math.min(window.innerWidth - 60, this.x));
+                this.y = Math.max(0, Math.min(window.innerHeight - 60, this.y));
+
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+            }
+        }
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let lastSparkleTime = 0;
+
+        const cat1 = new Cat(document.getElementById('cat1'), 3);
+        const cat2 = new Cat(document.getElementById('cat2'), 2.5);
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Create sparkles occasionally
+            const now = Date.now();
+            if (now - lastSparkleTime > 100) {
+                createSparkle(mouseX, mouseY);
+                lastSparkleTime = now;
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = (x + Math.random() * 20 - 10) + 'px';
+            sparkle.style.top = (y + Math.random() * 20 - 10) + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 600);
+        }
+
+        function animate() {
+            cat1.update(mouseX, mouseY);
+            cat2.update(mouseX, mouseY);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
